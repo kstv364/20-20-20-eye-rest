@@ -50,9 +50,9 @@ class EyeRestReminder:
         """Create the main control window (hidden by default)"""
         self.root = tk.Tk()
         self.root.title("20-20-20 Eye Rest Reminder")
-        self.root.geometry("450x400")
+        self.root.geometry("450x550")  # Made taller to fit all content
         self.root.configure(bg='#1a1a2e')
-        self.root.resizable(False, False)
+        self.root.resizable(True, True)  # Allow resizing so user can see everything
         self.root.withdraw()  # Hide main window initially
         
         # Create menu bar
@@ -89,7 +89,7 @@ class EyeRestReminder:
         self.status_label.pack()
         
         self.next_reminder_label = tk.Label(status_inner, 
-                                           text="", 
+                                           text="⏰ Next reminder: Loading...", 
                                            font=('Segoe UI', 10),
                                            fg='#e3f2fd', bg='#252545')
         self.next_reminder_label.pack(pady=(5, 0))
@@ -138,7 +138,7 @@ class EyeRestReminder:
         
         # Settings section
         settings_card = tk.Frame(main_frame, bg='#252545', relief='flat', bd=0)
-        settings_card.pack(fill=tk.X, pady=(0, 20))
+        settings_card.pack(fill=tk.X, pady=(10, 20))  # Added more top padding
         
         settings_header = tk.Frame(settings_card, bg='#252545')
         settings_header.pack(fill=tk.X, padx=20, pady=(15, 10))
@@ -156,13 +156,13 @@ class EyeRestReminder:
         self.auto_start_var.set(self.is_auto_start_enabled())
         
         checkbox_frame = tk.Frame(settings_content, bg='#252545')
-        checkbox_frame.pack(anchor=tk.W)
+        checkbox_frame.pack(anchor=tk.W, pady=5)  # Added padding
         
         auto_start_cb = tk.Checkbutton(checkbox_frame, 
                                       text="🚀 Start with Windows",
                                       variable=self.auto_start_var,
                                       command=self.toggle_auto_start,
-                                      font=('Segoe UI', 10),
+                                      font=('Segoe UI', 11),  # Made font slightly larger
                                       fg='#e3f2fd', bg='#252545',
                                       selectcolor='#1a1a2e',
                                       activebackground='#252545',
@@ -171,7 +171,7 @@ class EyeRestReminder:
         
         # Exit button
         exit_btn = create_modern_button(main_frame, "✕ Exit Application", self.exit_application, '#f44336', '#d32f2f')
-        exit_btn.pack(fill=tk.X, pady=(10, 0))
+        exit_btn.pack(fill=tk.X, pady=(20, 0))  # More top padding
         
         # Update next reminder time
         self.update_next_reminder_time()
@@ -553,19 +553,20 @@ class EyeRestReminder:
         
     def run(self):
         """Run the application"""
-        # Start minimized to system tray
-        self.root.after(1000, self.hide_window)  # Hide after 1 second
+        # Show the main window initially so user can see it
+        self.root.after(1000, lambda: print("App started - look for eye icon in system tray"))
+        self.root.after(2000, self.hide_window)  # Hide after 2 seconds instead of 1
         
         # Show system tray notification
         if self.tray_icon:
             # Add a small delay to ensure tray icon is ready
             def show_notification():
                 try:
-                    self.tray_icon.notify("20-20-20 Eye Rest Reminder started!\nRunning in background - check system tray")
+                    self.tray_icon.notify("20-20-20 Eye Rest Reminder started!\nRight-click the eye icon in system tray for options")
                 except:
                     pass  # Notifications might not be supported
             
-            self.root.after(2000, show_notification)
+            self.root.after(3000, show_notification)
         
         try:
             self.root.mainloop()
