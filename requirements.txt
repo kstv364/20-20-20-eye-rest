@@ -1,0 +1,17 @@
+# 20-20-20 Eye Rest Reminder
+# Core dependencies for system tray functionality
+pystray>=0.19.0
+Pillow>=9.0.0
+
+# Standard library modules used:
+# - tkinter (included with Python)
+# - threading (standard library)
+# - time (standard library)
+# - sys (standard library)
+# - os (standard library)
+# - datetime (standard library)
+# - winreg (Windows registry access - standard library)
+# - subprocess (standard library)
+
+# If you want to create an executable, you can install:
+# pyinstaller>=5.0
